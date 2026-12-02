@@ -1,0 +1,22 @@
+2026-12-02 15:30:20.801514-03:00 jdbc[3]: 
+org.h2.message.DbException: Syntax error in SQL statement "SET AUTO_SERVER TRUE [*]FROM 'classpath:db/schema.sql'" [42000-252]
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.getSyntaxError(DbException.java:247)
+	at org.h2.command.ParserBase.getSyntaxError(ParserBase.java:760)
+	at org.h2.command.Parser.prepareCommand(Parser.java:490)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:648)
+	at org.h2.engine.Engine.openSession(Engine.java:261)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:350)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at br.com.boletim_flow.utils.ConexaoBD.getConnection(ConexaoBD.java:19)
+	at br.com.boletim_flow.main.App.main(App.java:58)
+Caused by: org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "SET AUTO_SERVER TRUE [*]FROM 'classpath:db/schema.sql'"; SQL statement:
+SET AUTO_SERVER TRUE FROM 'classpath:db/schema.sql' [42000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 15 more
