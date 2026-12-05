@@ -17,16 +17,23 @@ import br.com.boletim_flow.utils.ConexaoBD;
 public class H2Initializer {
 
 	public static void main(String[] args) {
-	    try (Connection conn = ConexaoBD.getConnection()) {
-	        executarScript(conn, "/db/schema.sql");
-	        inicializarDados(conn);
-	    } catch (SQLException | IOException e) {
-	        System.err.println("[ERRO]: Falha ao inicializar o banco.");
-	        e.printStackTrace();
+	    if (!inicializarBanco()) {
 	        return;
 	    }
 	    iniciarH2Console();
 	    System.out.println("[DEBUG]: Aplicação pronta.");
+	}
+
+	public static boolean inicializarBanco() {
+	    try (Connection conn = ConexaoBD.getConnection()) {
+	        executarScript(conn, "/db/schema.sql");
+	        inicializarDados(conn);
+	        return true;
+	    } catch (SQLException | IOException e) {
+	        System.err.println("[ERRO]: Falha ao inicializar o banco.");
+	        e.printStackTrace();
+	        return false;
+	    }
 	}
 
 	private static void inicializarDados(Connection conn) throws SQLException, IOException {
